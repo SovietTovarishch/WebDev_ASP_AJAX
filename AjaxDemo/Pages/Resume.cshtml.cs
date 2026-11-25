@@ -8,7 +8,7 @@ namespace AjaxDemo.Pages;
 
 public class ResumeModel : PageModel {
     private readonly ApplicationDbContext _context;
-    public ResumesModel(ApplicationDbContext context)
+    public ResumeModel(ApplicationDbContext context)
     {
         _context = context;
     }

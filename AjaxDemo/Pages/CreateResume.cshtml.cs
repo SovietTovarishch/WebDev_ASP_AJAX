@@ -9,6 +9,7 @@ using System.Security.Claims;
 
 namespace AjaxDemo.Pages;
 
+[Authorize]
 public class CreateResumeModel : PageModel
 {
     private readonly ApplicationDbContext _context;
@@ -38,7 +39,7 @@ public class CreateResumeModel : PageModel
     public required string StudyForm { get; set; }
     [BindProperty]
     public required string ExtraInfo { get; set; }
-    public static List<Student> Students { get; set; } = new();
+    //public static List<Student> Students { get; set; } = new();
 
     public required string Message { get; set; }
 
@@ -49,7 +50,7 @@ public class CreateResumeModel : PageModel
 
     public async Task<IActionResult> OnPostAsync()
     {
-        var userId = User.findFirstValue(ClaimTypes.NameIdentifier);
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         var student = new Student
         {
             Name = Name,
@@ -76,7 +77,7 @@ public class CreateResumeModel : PageModel
     }
     public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
-        var userId = User.findFirstValue(ClaimTypes.NameIdentifier);
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         var student = await _context.Students
         .FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
         if (student == null)
@@ -95,6 +96,8 @@ public class CreateResumeModel : PageModel
         });
     }
 }
+
+
 //     public IActionResult OnPost() {
 //         string technologies = Technologies.Length > 0
 //             ? string.Join(", ", Technologies)

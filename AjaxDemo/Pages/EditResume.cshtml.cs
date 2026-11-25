@@ -1,14 +1,17 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using AjaxDemo.Models;
 using AjaxDemo.Data;
+using System.Security.Claims;
 
 namespace AjaxDemo.Pages;
 
+[Authorize]
 public class EditResumeModel : PageModel {
     private readonly ApplicationDbContext _context;
-    public ResumesModel(ApplicationDbContext context)
+    public EditResumeModel(ApplicationDbContext context)
     {
         _context = context;
     }
@@ -59,7 +62,7 @@ public class EditResumeModel : PageModel {
         student.Speciality = Resume.Speciality;
         student.Course = Resume.Course;
         student.BirthDate = Resume.BirthDate;
-        student.Technologies = Resume.TechnologiesText
+        student.Technologies = TechnologiesText
             .Split(' ', StringSplitOptions.RemoveEmptyEntries)
             .Select(technology => technology.Trim())
             .Where(technology => technology.Length > 0)
@@ -69,7 +72,7 @@ public class EditResumeModel : PageModel {
         student.StudyForm = Resume.StudyForm;
         student.ExtraInfo = Resume.ExtraInfo;
         await _context.SaveChangesAsync();
-        return RedirectToPage("/Resume", new { id = student.id });
+        return RedirectToPage("/Resume", new { id = student.Id });
     }
 }
 //     public IActionResult OnGet(int id) {
