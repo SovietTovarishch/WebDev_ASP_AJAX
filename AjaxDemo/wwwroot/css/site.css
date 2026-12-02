@@ -645,18 +645,33 @@ body {
 
 .my-resumes-create {
   display: inline-block;
-  padding: 12px 20px;
+  padding: 12px 8px;
   background: #171717;
   color: #fff;
   text-decoration: none;
   border-radius: 6px;
   font-size: 14px;
   font-weight: 600;
-  transition: background 0.2s;
 }
 
 .my-resumes-create:hover {
   background: #383838;
+  color: #fff;
+}
+
+.my-resumes-delete {
+  display: inline-block;
+  padding: 5px 8px;
+  background: #a31d1d;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.my-resumes-delete:hover {
+  background: #641111;
   color: #fff;
 }
 
@@ -666,7 +681,7 @@ body {
   gap: 20px;
 }
 
-.my-resume-card {
+.my-resumes-card {
   padding: 25px;
   background: #fff;
   border: 1px solid #e5e5e5;
@@ -674,17 +689,16 @@ body {
   transition: box-shadow 0.2s, transform 0.2s;
 }
 
-.my-resume-card:hover {
+.my-resumes-card:hover {
   box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
-  transform: translateY(-2px);
 }
 
-.my-resume-card h2 {
+.my-resumes-card h2 {
   font-size: 21px;
   margin-bottom: 18px;
 }
 
-.my-resume-info {
+.my-resumes-info {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -692,49 +706,49 @@ body {
   font-size: 14px;
 }
 
-.my-resume-info p {
+.my-resumes-info p {
   margin: 0;
 }
 
-.my-resume-technologies {
+.my-resumes-technologies {
   padding-top: 12px;
   border-top: 1px solid #eee;
   line-height: 1.6;
 }
 
-.my-resume-actions {
+.my-resumes-actions {
   display: flex;
-  gap: 10px;
-  margin-top: 22px;
+  gap: 5px;
+  margin-top: 12px;
 }
 
-.my-resume-actions a {
+.my-resumes-actions a {
   flex: 1;
   text-align: center;
+  justify-content: center;
   padding: 10px;
   border-radius: 6px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.2s;
 }
 
-.my-resume-view {
+.my-resumes-view {
   background: #f1f1f1;
   color: #171717;
 }
 
-.my-resume-view:hover {
+.my-resumes-view:hover {
   background: #e5e5e5;
   color: #171717;
 }
 
-.my-resume-edit {
+.my-resumes-edit {
   background: #171717;
   color: #fff;
 }
 
-.my-resume-edit:hover {
+.my-resumes-edit:hover {
   background: #383838;
   color: #fff;
 }

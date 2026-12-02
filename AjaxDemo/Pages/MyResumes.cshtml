@@ -23,14 +23,14 @@
         <div class="my-resumes-list" id="my-resumes-list">
             @foreach (var student in Model.Students)
             {
-                <div class="my-resume-card" data-resume-id="@student.Id">
+                <div class="my-resumes-card" data-resume-id="@student.Id">
                     <h2>@student.Name</h2>
-                    <div class="my-resume-info">
+                    <div class="my-resumes-info">
                         <p>Специальность: @student.Speciality</p>
                         <p>Курс: @student.Course</p>
                         <p>Email: @student.Email</p>
                         <p>Телефон: @student.Phone</p>
-                        <p class="my-resume-technologies">
+                        <p class="my-resumes-technologies">
                             Технологии: @string.Join(", ", student.Technologies)
                         </p>
                         <p>Город: @student.City</p>
@@ -38,14 +38,14 @@
                         <p>Форма обучения: @student.StudyForm</p>
                         <p>Доп. информация: @student.ExtraInfo</p>
                     </div>
-                    <div class="my-resume-actions">
-                        <a asp-page="/Resume" asp-route-id="@student.Id" class="my-resume-view">
+                    <div class="my-resumes-actions">
+                        <a asp-page="/Resume" asp-route-id="@student.Id" class="my-resumes-view">
                             Просмотреть
                         </a>
-                        <a asp-page="/EditResume" asp-route-id="@student.Id" class="my-resume-edit">
+                        <a asp-page="/EditResume" asp-route-id="@student.Id" class="my-resumes-edit">
                             Редактировать
                         </a>
-                        <button type="button" data-id="@student.Id" class="my-resume-delete">
+                        <button type="button" data-id="@student.Id" class="my-resumes-delete">
                             Удалить
                         </button>
                     </div>
